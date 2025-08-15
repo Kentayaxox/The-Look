@@ -1,0 +1,191 @@
+/* --- Keyframe Animations for Glow and Flicker Effects --- */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 30px hotpink, 0 0 60px #ff66cc;
+                border-color: hotpink;
+            }
+            50% {
+                box-shadow: 0 0 45px #ff007f, 0 0 90px #ff007f;
+                border-color: #ff007f;
+            }
+        }
+
+        @keyframes text-flicker {
+            0%, 100% {
+                text-shadow: 0 0 10px #ff99cc, 0 0 20px #ff66cc, 0 0 30px #ff007f;
+            }
+            50% {
+                text-shadow: 0 0 15px #ff99cc, 0 0 30px #ff66cc, 0 0 45px #ff007f;
+            }
+        }
+
+        /* --- Base Body and Container Styles --- */
+        body {
+            background-color: #000;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 2rem;
+            color: #f9d1f7;
+            background-image: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(255, 0, 127, 0.25), rgba(255, 255, 255, 0));
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Typography and Headers --- */
+        h1 {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            animation: text-flicker 2s infinite;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #f9d1f7;
+            margin-top: -1rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Card and Content Block Styles --- */
+        .glow-card {
+            background-color: #000;
+            color: #f9d1f7;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 3rem;
+            border: 2px solid hotpink;
+            text-align: center;
+            animation: pulse-glow 3s infinite;
+        }
+        .glow-card h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px hotpink;
+            font-family: 'Playfair Display', serif;
+        }
+        .glow-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .chapter {
+            padding: 2rem;
+            background-color: #111;
+            border-radius: 1rem;
+            border: 2px solid hotpink;
+            animation: pulse-glow 3s infinite;
+        }
+        .chapter h3 {
+            color: #ffb3d9;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            border-bottom: 1px solid #ff99cc;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .chapter p, .chapter ul {
+            font-size: 1rem;
+            margin-top: 1rem;
+            line-height: 1.7;
+        }
+        .chapter ul {
+            list-style-type: '✦ ';
+            padding-left: 1.5rem;
+        }
+        .chapter li {
+            margin-bottom: 0.75rem;
+        }
+        .chapter strong {
+            color: #ffc0f9;
+            font-weight: 600;
+        }
+        
+        /* --- Sidebar Specific Styles --- */
+        .sidebar-box {
+            background-color: #1a1a1a;
+            border: 2px solid hotpink;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            animation: pulse-glow 3s infinite;
+        }
+        .sidebar-box:nth-of-type(2) {
+            animation-delay: 0.5s;
+        }
+        .sidebar-box:nth-of-type(3) {
+            animation-delay: 1s;
+        }
+        .sidebar-box h4 {
+            font-family: 'Playfair Display', serif;
+            color: #ffb3d9;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .sidebar-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-box li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            font-weight: 500;
+        }
+        .sidebar-box li::before {
+            content: '✨';
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+        .quote-box {
+            border-left: 4px solid #ff99cc;
+            padding: 1.5rem;
+            font-style: italic;
+            color: #ffe6f2;
+            font-size: 1.2rem;
+            text-align: center;
+            border-radius: 1rem;
+        }
+        
+        /* --- Footer and Responsive Design --- */
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+        }
